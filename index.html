@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETORA - Soluciones Tecnológicas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    /* --- VARIABLES Y RESET --- */
+:root {
+    --netora-red: #c83232;
+    --netora-dark-red: #8b1e1e;
+    --netora-blue: #003366;
+    --bg-light: #f9f9f9;
+    --text-color: #333;
+    --led-color: #ff0000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body { background-color: #fff; color: var(--text-color); line-height: 1.6; overflow-x: hidden; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+a { text-decoration: none; }
+
+/* --- NAVEGACIÓN --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo-container { display: flex; align-items: center; gap: 10px; }
+.logo-img { height: 45px; }
+.logo-text { font-size: 24px; font-weight: bold; color: var(--netora-blue); }
+.nav-menu { display: flex; list-style: none; gap: 25px; }
+.nav-menu a { color: var(--netora-red); font-weight: 600; transition: 0.3s; }
+.nav-menu a:hover { color: var(--netora-blue); }
+
+/* --- HERO SECTION --- */
+/* --- CONTENEDOR MAESTRO --- */
+.hero-main-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1400px;
+    margin: 60px auto;
+    padding: 0 20px;
+    gap: 40px;
+}
+
+/* --- GRUPOS DE IMÁGENES --- */
+.hero-images-group {
+    display: flex;
+    flex-direction: column;
+    width: 25%; /* Espacio para las fotos laterales */
+}
+
+.img-card {
+    width: 100%;
+    margin-bottom: 50px; /* Espacio vertical entre fotos del mismo lado */
+}
+
+.img-card img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    display: block;
+}
+
+/* --- AJUSTES DE POSICIÓN EXACTA (Zig-Zag) --- */
+/* Izquierda: La de arriba un poco más a la derecha */
+.card-2 {
+    margin-top: -120px; /* Sube la segunda imagen para que se "acerque" a la primera */
+    margin-left: 60px;  /* La desplaza a la derecha como en tu imagen */
+    z-index: 2;
+}
+
+/* Derecha: Empieza más abajo y la de abajo se desplaza */
+.card-3 {
+    margin-top: 150px; /* Empieza al nivel de las estadísticas */
+}
+
+.card-4 {
+    margin-top: 20px;
+}
+
+/* --- TEXTO CENTRAL --- */
+.hero-text-center {
+    width: 45%;
+    text-align: left;
+}
+
+.hero-title {
+    color: #c83232;
+    font-size: 42px;
+    font-weight: bold;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-paragraph {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.stat strong {
+    color: #c83232;
+    font-size: 36px;
+    display: block;
+}
+
+.stat p {
+    font-size: 13px;
+    color: #888;
+}
+
+.hero-btn {
+    background: #c83232;
+    color: white;
+    padding: 14px 40px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(200,50,50,0.3);
+}
+
+/* CONTENIDO INFERIOR */
+.hero-secondary-content {
+    margin-top: 100px; /* Espacio para que coincida con las fotos de abajo */
+}
+
+.hero-subtitle {
+    color: #c83232;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+/* --- RESPONSIVO PARA MÓVILES --- */
+@media (max-width: 1024px) {
+    .hero-main-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .hero-images-group, .hero-text-center {
+        width: 100%;
+    }
+    .card-2, .card-3 {
+        margin: 20px 0;
+    }
+}
+
+/* --- SERVICIOS --- */
+.services-section { padding: 80px 0; background: linear-gradient(135deg, #c83232 0%, #751a1a 100%); }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+
+.service-block {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 30px;
+    border-radius: 15px;
+    color: white;
+    transition: 0.4s;
+    text-align: left;
+}
+
+.service-block:hover { transform: translateY(-10px); background: rgba(255,255,255,0.2); }
+.service-block h3 { margin-bottom: 15px; font-size: 22px; }
+.check-list { list-style: none; margin: 20px 0; font-size: 14px; }
+.check-list li::before { content: "✓ "; color: #ffeb3b; font-weight: bold; }
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+}
+
+/* --- CONTACTO --- */
+.contact-section { padding: 80px 0; text-align: center; }
+.contact-box {
+    max-width: 700px;
+    margin: 40px auto;
+    background: var(--netora-red);
+    padding: 40px;
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(200,50,50,0.3);
+}
+
+.input-group { text-align: left; margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+.btn-group { display: flex; gap: 15px; justify-content: center; }
+.btn-send { background: #003366; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; }
+.btn-wa { background: #25d366; color: white; padding: 12px 25px; border-radius: 8px; font-weight: bold; }
+
+/* --- FOOTER --- */
+.main-footer { background: var(--netora-red); color: white; padding: 60px 0 20px; }
+.footer-grid { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 40px; }
+.footer-brand { display: flex; align-items: center; gap: 15px; font-size: 28px; font-weight: bold; }
+.footer-brand img { height: 50px; filter: brightness(0) invert(1); }
+
+.social-links a { color: white; margin-left: 20px; font-size: 14px; opacity: 0.8; }
+.social-links a:hover { opacity: 1; }
+.footer-bottom { text-align: center; margin-top: 20px; font-size: 12px; opacity: 0.7; }
+
+/* --- ANIMACIONES --- */
+.floating { animation: float 4s ease-in-out infinite; }
+.floating.delay { animation-delay: 2s; }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@media (max-width: 768px) {
+    .hero-grid, .services-grid { grid-template-columns: 1fr; }
+    .hero-images { display: none; }
+}
+</style>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="https://andengineer.github.io/NETORA/img/logo.png" alt="Netora Logo" class="logo-img">
+                <span class="logo-text">NETORA</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero-section">
+    <div class="hero-main-container">
+        
+        <div class="hero-images-group left">
+            <div class="img-card card-1">
+                <img src="https://andengineer.github.io/NETORA/img/acercadeimg1.jpg" alt="Ciberseguridad">
+            </div>
+            <div class="img-card card-2">
+                <img src="https://andengineer.github.io/NETORA/img/acercadeimg2.jpg" alt="Franquicias">
+            </div>
+        </div>
+
+        <div class="hero-text-center">
+            <h1 class="hero-title">Conectando Negocios, <br><span>Impulsando Resultados</span></h1>
+            <p class="hero-paragraph">
+                En <strong>NETORA</strong> somos aliados estratégicos de <strong>Claro Empresas</strong>, ofreciendo soluciones integrales de conectividad, telefonía y servicios corporativos. Nuestro compromiso es brindarte herramientas tecnológicas que optimicen la comunicación.
+            </p>
+            
+            <div class="hero-stats">
+                <div class="stat"><strong>21+</strong><p>Años de experiencia</p></div>
+                <div class="stat"><strong>12M</strong><p>Clientes conectados</p></div>
+                <div class="stat"><strong>97%</strong><p>Clientes satisfechos</p></div>
+            </div>
+            
+            <button class="hero-btn">Contáctanos</button>
+
+            <div class="hero-secondary-content">
+                <h2 class="hero-subtitle">Soluciones Inteligentes para Empresas Peruanas</h2>
+                <p class="hero-paragraph">En <strong>NETORA</strong> somos una empresa peruana de <strong>Telecomunicaciones</strong> dedicada a ofrecer soluciones integrales en conectividad, datos y servicios digitales para empresas de todos los tamaños.</p>
+            </div>
+        </div>
+
+        <div class="hero-images-group right">
+            <div class="img-card card-3">
+                <img src="https://andengineer.github.io/NETORA/img/imgclaro.jpg" alt="Wifi Pro">
+            </div>
+            <div class="img-card card-4">
+                <img src="https://andengineer.github.io/NETORA/img/ciberseguridad.jpg" alt="Youtube">
+            </div>
+        </div>
+
+    </div>
+</section>z
+
+    <section id="nosotros" class="team-section">
+        <div class="container">
+            <h2 class="section-title">Nosotros</h2>
+            <p class="section-subtitle">Nuestro equipo combina experiencia y creatividad para impulsar tu empresa.</p>
+            
+            <div class="leader-row">
+                <div class="member-card led-effect">
+                    <div class="img-box">
+                        <img src="https://andengineer.github.io/NETORA/img/Julio.png" alt="Julio Silva">
+                    </div>
+                    <h3>Julio Silva</h3>
+                    <p class="role">Gerente General</p>
+                </div>
+            </div>
+
+            <div class="team-grid">
+                <div class="member-card led-effect">
+                    <div class="img-box"><img src="https://andengineer.github.io/NETORA/img/2.png" alt="Erick Bravo"></div>
+                    <h3>Erick Bravo</h3><p class="role">Gerente Comercial</p>
+                </div>
+                <div class="member-card led-effect">
+                    <div class="img-box"><img src="https://andengineer.github.io/NETORA/img/3.png" alt="Bronella Silva"></div>
+                    <h3>Bronella Silva</h3><p class="role">Back Office</p>
+                </div>
+                <div class="member-card led-effect">
+                    <div class="img-box"><img src="https://andengineer.github.io/NETORA/img/4.png" alt="Andrea Guevara"></div>
+                    <h3>Andrea Guevara</h3><p class="role">Especialista de Marketing</p>
+                </div>
+                <div class="member-card led-effect">
+                    <div class="img-box"><img src="https://andengineer.github.io/NETORA/img/10.png" alt="Evelyn Gonzales"></div>
+                    <h3>Evelyn Gonzales</h3><p class="role">Supervisora de Ventas</p>
+                </div>
+                <div class="member-card led-effect">
+                    <div class="img-box"><img src="https://andengineer.github.io/NETORA/img/6.png" alt="Yesica Valqui"></div>
+                    <h3>Yesica Valqui</h3><p class="role">Ejecutiva Comercial</p>
+                </div>
+                <div class="member-card led-effect">
+                    <div class="img-box"><img src="https://andengineer.github.io/NETORA/img/7.png" alt="Percy Campos"></div>
+                    <h3>Percy Campos</h3><p class="role">Ejecutivo Comercial</p>
+                </div>
+                <div class="member-card led-effect">
+                    <div class="img-box"><img src="https://andengineer.github.io/NETORA/img/8.png" alt="Sandra Palacios"></div>
+                    <h3>Sandra Palacios</h3><p class="role">Ejecutiva Comercial</p>
+                </div>
+                <div class="member-card led-effect">
+                    <div class="img-box"><img src="https://andengineer.github.io/NETORA/img/9.png" alt="Yubitza Cruz"></div>
+                    <h3>Yubitza Cruz</h3><p class="role">Ejecutiva Comercial</p>
+                </div>
+                <div class="member-card led-effect">
+                    <div class="img-box"><img src="https://andengineer.github.io/NETORA/img/12.png" alt="Cecilia Vasquez"></div>
+                    <h3>Cecilia Vasquez</h3><p class="role">Ejecutiva Comercial</p>
+                </div>
+                <div class="member-card led-effect">
+                    <div class="img-box"><img src="https://andengineer.github.io/NETORA/img/5.png" alt="Romina Vasquez"></div>
+                    <h3>Romina Vasquez</h3><p class="role">Ejecutiva Comercial</p>
+                </div>
+                <div class="member-card led-effect">
+                    <div class="img-box"><img src="https://andengineer.github.io/NETORA/img/13.png" alt="Antonella Paredes"></div>
+                    <h3>Antonella Paredes</h3><p class="role">Ejecutiva Comercial</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="services-section">
+        <div class="container">
+            <h2 class="section-title white">Diseñado para negocios como el tuyo</h2>
+            <div class="services-grid">
+                <div class="service-block">
+                    <h3>Internet Claro Empresas Digital</h3>
+                    <p>Paquete integral que combina Internet de alta velocidad con hasta 7 herramientas digitales.</p>
+                    <ul class="check-list">
+                        <li>Claro Drive Negocio</li>
+                        <li>Correo Empresas</li>
+                        <li>Tienda Virtual</li>
+                        <li>Microsoft 365</li>
+                    </ul>
+                    <button class="btn-outline">Solicitar Información</button>
+                </div>
+                <div class="service-block">
+                    <h3>Factura Electrónica Web</h3>
+                    <p>Servicio para emitir comprobantes de manera ágil y segura con planes flexibles.</p>
+                    <div class="price-badge">Desde S/ 29 mensual</div>
+                    <ul class="check-list">
+                        <li>Emisión ilimitada</li>
+                        <li>Tablero de indicadores</li>
+                        <li>Reportes en tiempo real</li>
+                    </ul>
+                    <button class="btn-outline">Solicitar Información</button>
+                </div>
+                <div class="service-block">
+                    <h3>Claro Cloud Empresarial</h3>
+                    <p>Solución en la nube con cómputo, almacenamiento, bases de datos y soporte 24/7.</p>
+                    <ul class="check-list">
+                        <li>Bases de Datos (MySQL, Redis)</li>
+                        <li>Kubernetes y DevOps</li>
+                        <li>Big Data y Machine Learning</li>
+                    </ul>
+                    <button class="btn-outline">Solicitar Información</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <p>Déjanos un mensaje y te responderemos lo antes posible.</p>
+            <div class="contact-box">
+                <form action="#">
+                    <div class="input-group">
+                        <label>Tu correo</label>
+                        <input type="email" placeholder="tucorreo@ejemplo.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Asunto</label>
+                        <input type="text" placeholder="¿En qué podemos ayudarte?" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Mensaje</label>
+                        <textarea rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn-send">Enviar mensaje</button>
+                        <a href="https://wa.me/tu-numero" class="btn-wa">Contactar por WhatsApp</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="https://andengineer.github.io/NETORA/img/logo.png" alt="Netora Logo">
+                <span>NETORA</span>
+            </div>
+            <div class="footer-social">
+                <h4>SÍGUENOS</h4>
+                <div class="social-links">
+                    <a href="#">Linkedin</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Tiktok</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Netora Management™. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

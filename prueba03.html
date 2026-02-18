@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netora Management</title>
+
+    <link rel="icon" type="image/png" href="img/LogoNetoraOnly.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ===============================
+   EFECTO METÁLICO AZUL
+================================ */
+      .metallic-blue {
+        background: linear-gradient(
+          120deg,
+          #5a75ff 0%,
+          #2a47c9 15%,
+          #142e85 30%,
+          #0f246a 50%,
+          #142e85 70%,
+          #5a75ff 85%,
+          #2a47c9 100%
+        );
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shine-blue 4s ease-in-out infinite;
+        display: inline-block;
+      }
+
+      @keyframes shine-blue {
+        0% {
+          background-position: 200% 0%;
+        }
+        100% {
+          background-position: -200% 0%;
+        }
+      }
+
+      /* ===============================
+   EFECTO METÁLICO ROJO
+================================ */
+      .metallic-red {
+        background: linear-gradient(
+          120deg,
+          #ff4d4d 0%,
+          #d12a2a 20%,
+          #bd2b2b 40%,
+          #a12323 60%,
+          #bd2b2b 80%,
+          #ff4d4d 100%
+        );
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shine-red 3s linear infinite;
+        display: inline-block;
+      }
+
+      @keyframes shine-red {
+        0% {
+          background-position: 200% 0%;
+        }
+        100% {
+          background-position: -200% 0%;
+        }
+      }
+
+      /* ===============================
+   BORDE METÁLICO ROJO
+================================ */
+      .metallic-border-red {
+        position: relative;
+        display: inline-block;
+        border-radius: 90px;
+      }
+
+      .metallic-border-red::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 2px;
+        border-radius: 90px;
+        background: linear-gradient(
+          120deg,
+          #ff6b6b 0%,
+          #bd2b2b 20%,
+          #7a1c1c 40%,
+          #bd2b2b 60%,
+          #ff6b6b 80%,
+          #bd2b2b 100%
+        );
+        background-size: 200% 200%;
+        animation: shine-border-red 3s linear infinite;
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+
+      .metallic-border-red img {
+        border-radius: 90px;
+        display: block;
+      }
+
+      @keyframes shine-border-red {
+        0% {
+          background-position: 200% 0%;
+        }
+        100% {
+          background-position: -200% 0%;
+        }
+      }
+
+      /* ===============================
+   BOTÓN ROJO CON GLOW
+================================ */
+      .metallic-card-red {
+        background: linear-gradient(135deg, #bd2b2b, #7a1c1c);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .metallic-card-red::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: linear-gradient(
+          120deg,
+          #ff6b6b,
+          #bd2b2b,
+          #7a1c1c,
+          #bd2b2b,
+          #ff6b6b
+        );
+        background-size: 300% 300%;
+        animation: shine-red 3s linear infinite;
+        filter: blur(12px);
+        opacity: 0.6;
+        z-index: -1;
+      }
+
+      .metallic-card-red:hover {
+        transform: translateY(-2px) scale(1.03);
+      }
+
+      
+
+      /* ===============================
+   AJUSTE DE ESPACIADO
+================================ */
+      .metrics {
+        gap: 100px;
+        margin-top: 30px;
+      }
+
+      @media (max-width: 640px) {
+        .metrics {
+          gap: 20px;
+        }
+      }
+
+      /* ===============================
+   TARJETAS EQUIPO
+================================ */
+      .team-card {
+        text-align: center;
+      }
+
+      .team-img {
+        position: relative;
+        display: inline-block;
+        border-radius: 28px;
+        padding: 3px;
+        background: linear-gradient(
+          120deg,
+          #ff6b6b,
+          #bd2b2b,
+          #7a1c1c,
+          #bd2b2b,
+          #ff6b6b
+        );
+        background-size: 300% 300%;
+        animation: shine-red 3s linear infinite;
+      }
+
+      .team-img img {
+        width: 220px;
+        height: 260px;
+        object-fit: contain; /* 👈 NO corta el logo */
+        background: #fff;
+        border-radius: 24px;
+        display: block;
+      }
+
+      .team-name {
+        font-weight: 700;
+        color: #1e3a8a;
+        font-size: 20px;
+        margin-top: 14px;
+      }
+
+      .team-role {
+        color: #6b7280;
+        font-size: 14px;
+      }
+
+      .team-link {
+        display: inline-block;
+        margin-top: 6px;
+        color: #1e3a8a;
+        font-weight: 600;
+      }
+
+ /* ================= SERVICIOS SECTION ================= */
+.servicios-section{
+  padding:80px 20px;
+  background:#ffffff;
+}
+
+.servicios-titulo {
+  text-align: center;
+  width: 100%;
+  margin: 0 auto 20px auto;
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 2px;
+
+  /* 🔥 METÁLICO ROJO PRO */
+  background: linear-gradient(
+    120deg,
+    #ff6b6b,
+    #BD2B2B,
+    #7a1c1c,
+    #BD2B2B,
+    #ff6b6b
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: metalTitleMove 4s linear infinite;
+}
+
+/* movimiento metálico */
+@keyframes metalTitleMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+
+.subtitulo{
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  text-align:center;
+  margin:18px 0 14px;
+
+  background:linear-gradient(
+    120deg,
+    #fdfcfc,
+    #dbcccc,
+    #bbb8b8,
+    #ebdddd,
+    #eeebeb
+  );
+  background-size:200% 200%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:ledMove 4s linear infinite;
+}
+
+.servicios-header {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 50px auto;
+  padding: 0 15px;
+}
+
+.servicios-descripcion {
+  color: #6b7280;
+  font-size: 17px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* GRID */
+.servicios-grid{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+/* ================= CARD METÁLICA ROJA PRO ================= */
+.card-servicio{
+  position:relative;
+  padding:40px 30px;
+  border-radius:18px;
+  text-align:center;
+  overflow:hidden;
+  color:#d1d5db;
+  z-index:1;
+
+  /* 🔥 FONDO METÁLICO REAL */
+  background:
+    linear-gradient(120deg,
+      #ff6b6b 0%,
+      #BD2B2B 20%,
+      #7a1c1c 40%,
+      #BD2B2B 60%,
+      #ff6b6b 80%),
+    linear-gradient(180deg,#BD2B2B,#7a1c1c);
+
+  background-size:200% 200%;
+  animation:metalCardMove 6s linear infinite;
+
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  transition:.35s ease;
+}
+
+/* ✨ MOVIMIENTO METÁLICO INTERNO */
+@keyframes metalCardMove{
+  0%{background-position:0% 50%;}
+  100%{background-position:200% 50%;}
+}
+
+/* 🔥 BORDE LED MEJORADO */
+.card-servicio::before{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border-radius:20px;
+  background:linear-gradient(
+    120deg,
+    #ff6b6b,
+    #BD2B2B,
+    #7a1c1c,
+    #BD2B2B,
+    #ff6b6b
+  );
+  background-size:300% 300%;
+  animation:ledMove 3s linear infinite;
+  z-index:-1;
+  filter:blur(12px);
+  opacity:.9;
+}
+
+@keyframes ledMove{
+  0%{background-position:0% 50%;}
+  100%{background-position:300% 50%;}
+}
+
+/* HOVER */
+.card-servicio:hover{
+  transform:translateY(-8px) scale(1.04);
+  box-shadow:0 25px 60px rgba(0,0,0,.35);
+}
+
+/* ================= TEXTO ================= */
+.card-servicio h3{
+  color:#f3f4f6;
+  font-size:22px;
+  margin-bottom:15px;
+}
+
+.card-servicio ul{
+  list-style:none;
+  padding:0;
+  margin-bottom:25px;
+  color:#d1d5db;
+}
+
+.card-servicio li{
+  margin:8px 0;
+}
+
+/* ================= BOTÓN AZUL METÁLICO PRO ================= */
+.btn-servicio{
+  display:inline-block;
+  padding:12px 26px;
+  border-radius:10px;
+  font-weight:600;
+  text-decoration:none;
+  color:white;
+  position:relative;
+  overflow:hidden;
+
+  background:linear-gradient(
+    120deg,
+    #42a5f5,
+    #1e88e5,
+    #0d47a1,
+    #1e88e5,
+    #42a5f5
+  );
+
+  background-size:250% 250%;
+  animation:shineBlue 3.5s linear infinite;
+  transition:.3s ease;
+}
+
+@keyframes shineBlue{
+  0%{background-position:0% 50%;}
+  100%{background-position:250% 50%;}
+}
+
+.btn-servicio:hover{
+  transform:translateY(-2px) scale(1.05);
+  box-shadow:0 0 22px rgba(30,136,229,.7);
+}
+
+/* ================= CONTACTO ================= */
+.contacto-section{
+  padding:90px 20px;
+  background:#ffffff;
+}
+
+/* header centrado */
+.contacto-header{
+  max-width:900px;
+  margin:0 auto 40px auto;
+  text-align:center;
+}
+
+.contacto-titulo{
+  font-size:42px;
+  font-weight:900;
+  margin-bottom:15px;
+
+  /* metallic red */
+  background: linear-gradient(120deg,#ff6b6b,#BD2B2B,#7a1c1c,#BD2B2B,#ff6b6b);
+  background-size:200% 200%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine-red 3s linear infinite;
+}
+
+.contacto-texto{
+  color:#6b7280;
+  line-height:1.6;
+}
+
+/* 🔴 BLOQUE */
+.contacto-box{
+  max-width:720px;
+  margin:auto;
+  padding:40px;
+  border-radius:20px;
+
+  background:linear-gradient(
+    120deg,
+    #ff6b6b,
+    #BD2B2B,
+    #7a1c1c,
+    #BD2B2B,
+    #ff6b6b
+  );
+  background-size:250% 250%;
+  animation:fondoMetal 8s linear infinite;
+
+  box-shadow:0 25px 60px rgba(0,0,0,.35);
+}
+
+/* form */
+.form-contacto{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.form-contacto label{
+  color:white;
+  font-weight:700;
+}
+
+.form-contacto input,
+.form-contacto textarea{
+  padding:14px;
+  border-radius:10px;
+  border:none;
+  font-size:15px;
+  outline:none;
+}
+
+/* ================= BOTÓN BASE METÁLICO ================= */
+.btn-contacto,
+.btn-enviar{
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+
+  /* 🔥 FONDO METÁLICO ROJO */
+  background: linear-gradient(
+    120deg,
+    #ff6b6b 0%,
+    #BD2B2B 20%,
+    #7a1c1c 40%,
+    #BD2B2B 60%,
+    #ff6b6b 80%
+  );
+
+  background-size: 250% 250%;
+  animation: metalBtnMove 3.5s linear infinite;
+
+  box-shadow: 0 8px 25px rgba(189,43,43,.35);
+  transition: transform .25s ease, box-shadow .25s ease;
+  padding: 14px 26px;
+}
+
+/* ✨ movimiento metálico */
+@keyframes metalBtnMove{
+  0%{ background-position: 0% 50%; }
+  100%{ background-position: 250% 50%; }
+}
+
+/* 🔥 hover premium */
+.btn-contacto:hover,
+.btn-enviar:hover,
+.btn-whatsapp:hover{
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0,0,0,.35);
+}
+
+/* ================= WHATSAPP METÁLICO ================= */
+.btn-whatsapp{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px;
+  border-radius:12px;
+  text-decoration:none;
+  color:white;
+  font-weight:700;
+
+  /* 🔥 VERDE METÁLICO */
+  background: linear-gradient(
+    120deg,
+    #4afc8a,
+    #25D366,
+    #128C7E,
+    #25D366,
+    #4afc8a
+  );
+
+  background-size:250% 250%;
+  animation: whatsappMove 3.5s linear infinite;
+
+  box-shadow: 0 8px 25px rgba(37,211,102,.35);
+  transition:.25s ease;
+}
+
+/* animación WhatsApp */
+@keyframes whatsappMove{
+  0%{background-position:0% 50%;}
+  100%{background-position:250% 50%;}
+}
+
+/* icono WhatsApp */
+.btn-whatsapp img{
+  width:20px;
+  height:20px;
+  object-fit:contain;
+}
+
+/* ================= FOOTER PRINCIPAL ================= */
+.footer-netora {
+  background: linear-gradient(120deg, #7a1c1c, #BD2B2B, #ff6b6b);
+  padding: 60px 20px 25px;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* CONTENEDOR */
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* FILA SUPERIOR */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* ================= LOGO ================= */
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo img {
+  height: 70px;
+  width: auto;
+}
+
+/* TEXTO NETORA */
+.logo-text {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* ================= METALLIC BLUE ================= */
+.metallic-blue {
+  background: linear-gradient(
+    120deg,
+    #5a75ff 0%,
+    #2a47c9 15%,
+    #142e85 30%,
+    #0f246a 50%,
+    #142e85 70%,
+    #5a75ff 85%,
+    #2a47c9 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine-blue 4s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes shine-blue {
+  0% {
+    background-position: 200% 0%;
+  }
+  100% {
+    background-position: -200% 0%;
+  }
+}
+
+/* ================= CONFIGURACIÓN GENERAL ================= */
+.footer-netora {
+  background-color: #b71c1c; /* El rojo oscuro de la imagen */
+  color: white;
+  padding: 60px 8% 30px; /* Espaciado interno generoso */
+  font-family: 'Arial', sans-serif;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+}
+
+/* LOGO */
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo img {
+  height: 35px; /* Ajuste para que se vea fino */
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* SECCIÓN SÍGUENOS (DERECHA) */
+.footer-social {
+  text-align: right;
+  list-style: none; /* Quita los puntos de la lista */
+}
+
+.footer-social h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.footer-social li {
+  margin-bottom: 8px;
+}
+
+.footer-social a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-social a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* ================= LINEA DIVISORIA ================= */
+.footer-line {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3); /* Línea sutil blanca */
+  margin-bottom: 20px;
+}
+
+/* ================= PARTE INFERIOR ================= */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ICONOS INFERIORES (Estilo minimalista, no botones) */
+.social-icons {
+  display: flex;
+  gap: 20px;
+}
+
+.social-icons a {
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.social-icons a:hover {
+  opacity: 0.6;
+}
+
+/* Quitamos los fondos negros y bordes que tenías antes */
+.social-icons.black a {
+  background: none;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .footer-top {
+    flex-direction: column;
+    gap: 30px;
+    text-align: left; /* O center si prefieres */
+  }
+  
+  .footer-social {
+    text-align: left;
+  }
+
+  .footer-bottom {
+    flex-direction: column-reverse; /* El copyright abajo en móvil */
+    gap: 20px;
+    text-align: center;
+  }
+}
+/* ================= CONTENEDOR BOTONES ================= */
+.botones-contacto{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* la O */
+.separador-o{
+  font-weight: 700;
+  color: #666;
+  text-align: center;
+}
+
+/* ================= ESCRITORIO ================= */
+@media (min-width: 768px){
+
+  .botones-contacto{
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn-enviar,
+  .btn-whatsapp{
+    flex: unset;
+    width: auto;
+    min-width: 200px;
+  }
+
+  .separador-o{
+    margin: 0 10px;
+  }
+
+}
+
+
+    </style>
+  </head>
+
+  <nav class="fixed top-0 w-full z-50 bg-white border-b border-gray-200">
+    <div class="max-w-screen-xl flex items-center justify-between mx-auto p-4">
+      
+      <!-- LOGO -->
+      <a href="#" class="flex items-center space-x-3">
+        <img
+          src="https://andengineer.github.io/NETORA/img/LogoNetoraOnly.png"
+          class="h-12"
+          alt="Netora Logo"
+        />
+        <span class="text-3xl font-bold metallic-blue">NETORA</span>
+      </a>
+
+      <!-- BOTÓN HAMBURGUESA (MÓVIL) -->
+      <button
+        id="menu-btn"
+        class="md:hidden text-gray-700 focus:outline-none metallic-red font-bold text-1xl"
+      >
+        ☰
+      </button>
+
+      <!-- MENÚ DESKTOP -->
+      <ul class="hidden md:flex space-x-8 font-medium">
+        <li><a href="#" class="metallic-red">Inicio</a></li>
+        <li><a href="#nosotros" class="metallic-red">Nosotros</a></li>
+        <li><a href="#servicios" class="metallic-red">Servicios</a></li>
+        <li><a href="#contacto" class="metallic-red">Contacto</a></li>
+      </ul>
+    </div>
+
+    <!-- MENÚ MÓVIL DESPLEGABLE -->
+    <div id="mobile-menu" class="md:hidden hidden px-4 pb-4">
+      <ul class="flex flex-col space-y-2 font-medium bg-gray-100 rounded-lg p-4">
+        <li><a href="#" class="text-red-500">Inicio</a></li>
+        <li><a href="#nosotros" class="text-red-500">Nosotros</a></li>
+        <li><a href="#servicios" class="text-red-500">Servicios</a></li>
+        <li><a href="#contacto" class="text-red-500">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="pt-24"></div>
+
+  <!-- SCRIPT -->
+  <script>
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("mobile-menu");
+
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  </script>
+
+    <!-- HERO -->
+    <section class="py-16 bg-white">
+      <div
+        class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center"
+      >
+        <!-- IMÁGENES -->
+        <div class="w-full justify-center items-start gap-6 grid sm:grid-cols-2 grid-cols-1 lg:order-first order-last">
+          <div class="pt-24 lg:justify-center sm:justify-end justify-start items-start gap-2.5 flex">
+            <img class="rounded-xl object-cover" src="https://andengineer.github.io/NETORA/img/acercadeimg1.jpg" alt="Servicios Claro Empresas" />
+          </div>
+          <img class="sm:ml-0 ml-auto rounded-xl object-cover" src="https://andengineer.github.io/NETORA/img/acercadeimg2.jpg"
+            alt="Soluciones corporativas" />
+        </div>
+
+        <!-- TEXTO -->
+         <div class="space-y-6 text-center md:text-left">
+          <h2 class="metallic-red text-3xl md:text-4xl font-bold">
+            Conectando Negocios, Impulsando Resultados
+          </h2>
+          
+          <p class="text-gray-600 max-w-xl mx-auto md:mx-0">
+            En <strong>NETORA</strong> somos aliados estratégicos de
+            <strong>Claro Empresas</strong>, ofreciendo soluciones integrales de
+            conectividad, telefonía y servicios corporativos. Nuestro
+            compromiso es brindarte herramientas tecnológicas que optimicen la
+            comunicación, aumenten la productividad y fortalezcan la presencia
+            digital de tu empresa.
+          </p>
+        
+          <!-- MÉTRICAS -->
+           
+          <div class="flex flex-col sm:flex-row gap-8 justify-center md:justify-start items-center sm:items-start">
+            
+            <div>
+              <h3 class="text-4xl font-bold metallic-red">21+</h3>
+              <p class="text-gray-600">Años de experiencia</p>
+            </div>
+            
+            <div>
+              <h3 class="text-4xl font-bold metallic-red">12M</h3>
+              <p class="text-gray-600">Clientes conectados</p>
+            </div>
+
+            <div>
+              <h3 class="text-4xl font-bold metallic-red">97%</h3>
+              <p class="text-gray-600">Clientes satisfechos</p>
+            </div>
+          </div>
+
+          <!-- BOTÓN -->
+           <div class="flex justify-center md:justify-start">
+            <a href="#contacto" class="metallic-card-red inline-flex px-6 py-3 rounded-lg text-white font-medium transition-all duration-500">
+              Contáctanos
+            </a>
+          </div>
+        </div>
+    </section>
+
+    <!-- ===============================
+   SECCIÓN SOLUCIONES
+================================ -->
+    <section class="py-20 bg-white">
+      <div
+        class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center"
+      >
+        <!-- TEXTO -->
+        <div class="space-y-6 text-center lg:text-left">
+          <h2 class="metallic-red text-3xl md:text-4xl font-bold">
+            Soluciones Inteligentes para Empresas Peruanas
+          </h2>
+
+          <p class="text-gray-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            En <strong>NETORA</strong> somos una empresa peruana de
+            <strong>Telecomunicaciones</strong> dedicada a ofrecer soluciones
+            integrales en conectividad, datos y servicios digitales para
+            empresas de todos los tamaños. Nos enfocamos en atender a clientes
+            corporativos, destacando por nuestro servicio personalizado, rápida
+            respuesta técnica y compromiso con la innovación tecnológica.
+          </p>
+        </div>
+
+        <!-- CONTENEDOR DERECHO -->
+         
+        <div class="w-full justify-center items-start gap-6 grid sm:grid-cols-2 grid-cols-1 lg:order-last order-first">
+          <div class="pt-24 lg:justify-center sm:justify-end justify-start items-start gap-2.5 flex">
+            <img class="rounded-xl object-cover" src="https://andengineer.github.io/NETORA/img/imgclaro.jpg" alt="Servicios Claro Empresas" />
+          </div>
+          <img class="sm:ml-0 ml-auto rounded-xl object-cover" src="https://andengineer.github.io/NETORA/img/ciberseguridad.jpg"
+            alt="Soluciones corporativas" />
+        </div>
+      </div>
+    </div>
+  </section>        
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <h2 class="metallic-red text-4xl font-bold mb-4">Nosotros</h2>
+
+        <p class="text-gray-600 max-w-3xl mx-auto mb-14">
+          Nuestro equipo combina experiencia y creatividad para impulsar el
+          crecimiento de tu empresa a través de la conectividad y la innovación.
+        </p>
+
+        <!-- ===== FILA 1: GERENTE ===== -->
+<div class="grid place-items-center mb-12">
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/Julio.png" />
+    </div>
+    <div class="team-name">Julio Silva</div>
+    <div class="team-role">Gerente General</div>
+    <a
+      class="team-link"
+      target="_blank"
+      href="https://www.linkedin.com/in/julio-silva-chamorro-b44a51147/"
+      >in</a>
+  </div>
+</div>
+
+<!-- ===== FILA 2 ===== -->
+<div class="grid sm:grid-cols-2 md:grid-cols-4 gap-12 mb-12">
+
+  <!-- Erick -->
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/2.png" />
+    </div>
+    <div class="team-name">Erick Bravo</div>
+    <div class="team-role">Gerente Comercial</div>
+    <a class="team-link" target="_blank"
+      href="https://www.linkedin.com/in/erick-bravo-088a76126/">in</a>
+  </div>
+
+  <!-- Bronella -->
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/3.png" />
+    </div>
+    <div class="team-name">Bronella Silva</div>
+    <div class="team-role">Back Office</div>
+    <a class="team-link" target="_blank"
+      href="https://www.linkedin.com/in/bronella-silva-55a47130b/">in</a>
+  </div>
+
+  <!-- Andrea -->
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/4.png" />
+    </div>
+    <div class="team-name">Andrea Guevara</div>
+    <div class="team-role">Especialista de Marketing</div>
+    <a class="team-link" target="_blank"
+      href="https://www.linkedin.com/in/andrea-camila-guevara-rios-433314286/">in</a>
+  </div>
+
+  <!-- Evelyn -->
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/10.png" />
+    </div>
+    <div class="team-name">Evelyn Gonzales</div>
+    <div class="team-role">Supervisora de Ventas</div>
+    <a class="team-link" target="_blank"
+      href="https://www.linkedin.com/in/evelyn-g-939024176/">in</a>
+  </div>
+
+</div>
+
+<!-- ===== FILA 3 ===== -->
+<div class="grid sm:grid-cols-2 md:grid-cols-4 gap-12 mb-12">
+
+  <!-- Yesica -->
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/6.png" />
+    </div>
+    <div class="team-name">Yesica Valqui</div>
+    <div class="team-role">Ejecutiva Comercial</div>
+    <a class="team-link" target="_blank"
+      href="https://www.linkedin.com/in/yesica-valqui-9364561aa/">in</a>
+  </div>
+
+  <!-- Percy -->
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/7.png" />
+    </div>
+    <div class="team-name">Percy Campos</div>
+    <div class="team-role">Ejecutivo Comercial</div>
+    <a class="team-link" target="_blank"
+      href="https://www.linkedin.com/in/percy-jairo-campos-mavila-b33523146/">in</a>
+  </div>
+
+  <!-- Sandra -->
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/8.png" />
+    </div>
+    <div class="team-name">Sandra Palacios</div>
+    <div class="team-role">Ejecutiva Comercial</div>
+    <a class="team-link" target="_blank"
+      href="https://www.linkedin.com/in/sandra-palacios-24123b37b/">in</a>
+  </div>
+
+  <!-- Yubitza -->
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/9.png" />
+    </div>
+    <div class="team-name">Yubitza Cruz</div>
+    <div class="team-role">Ejecutiva Comercial</div>
+    <a class="team-link" target="_blank"
+      href="https://www.linkedin.com/in/yubitza-cruz-luna-58b55037b/">in</a>
+  </div>
+
+</div>
+
+<!-- ===== FILA 4 ===== -->
+<div class="grid sm:grid-cols-2 md:grid-cols-3 gap-12">
+
+  <!-- Cecilia -->
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/12.png" />
+    </div>
+    <div class="team-name">Cecilia Vasquez</div>
+    <div class="team-role">Ejecutiva Comercial</div>
+    <span class="team-link">in</span>
+  </div>
+
+  <!-- Romina -->
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/5.png" />
+    </div>
+    <div class="team-name">Romina Vasquez</div>
+    <div class="team-role">Ejecutiva Comercial</div>
+    <a class="team-link" target="_blank"
+      href="https://www.linkedin.com/in/romina-vasquez-1444b737b/">in</a>
+  </div>
+
+  <!-- Antonella -->
+  <div class="team-card">
+    <div class="team-img">
+      <img src="https://andengineer.github.io/NETORA/img/13.png" />
+    </div>
+    <div class="team-name">Antonella Paredes</div>
+    <div class="team-role">Ejecutiva Comercial</div>
+    <a class="team-link" target="_blank"
+      href="https://www.linkedin.com/in/antonella-paredes-26348237a/">in</a>
+  </div>
+
+</div>
+
+        </div>
+      </div>
+    </section>
+
+   <!-- ================= SERVICIOS ================= -->
+<section id="servicios" class="servicios-section">
+
+  <!-- ===== HEADER ===== -->
+  <div class="servicios-header">
+
+    <h2 class="servicios-titulo">
+      Diseñado para negocios como el tuyo
+    </h2>
+
+    <p class="servicios-descripcion">
+      En Netora, ofrecemos soluciones tecnológicas innovadoras que impulsan el crecimiento de tu negocio, optimizan procesos y generan valor a largo plazo.
+    </p>
+
+  </div>
+
+  <!-- ===== CONTENEDOR CARDS ===== -->
+  <div class="servicios-grid">
+
+    <!-- ===== CARD 1 ===== -->
+    <div class="card-servicio">
+
+      <h3>Internet Claro Empresas Digital</h3>
+
+      <p class="desc-servicio">
+        Paquete integral que combina Internet con hasta 7 herramientas digitales,
+        ideal para impulsar la productividad de tu negocio.
+      </p>
+
+      <h4 class="subtitulo">Incluye</h4>
+
+      <ul class="lista-servicio">
+        <li>✔ Claro Drive Negocio – nube para guardar y compartir archivos</li>
+        <li>✔ Claro Backup – respaldo seguro de datos</li>
+        <li>✔ Email Empresas – correos personalizados con dominio corporativo</li>
+        <li>✔ Tienda Virtual – página web para vender online con facturación electrónica</li>
+        <li>✔ Microsoft 365 – apps como Word, Excel, PowerPoint y Teams</li>
+      </ul>
+
+      <a href="#contacto" class="btn-servicio">
+        Solicitar Información
+      </a>
+
+    </div>
+
+    <!-- ===== CARD 2 ===== -->
+    <div class="card-servicio">
+
+      <h3>Factura Electrónica Web</h3>
+
+      <p class="desc-servicio">
+        Servicio para emitir comprobantes electrónicos de manera ágil y segura,
+        con planes flexibles para tu negocio.
+      </p>
+
+      <h4 class="subtitulo">2 Planes</h4>
+
+      <ul class="lista-servicio">
+        <li>✔ <strong>Plan Emprende</strong> – hasta 2 puntos de emisión, 60 documentos y 5 usuarios.</li>
+        <li>✔ Precio: S/ 29 mensuales (S/ 19 para clientes Claro).</li>
+        <li>✔ <strong>Plan Avanza</strong> – emisión ilimitada, usuarios múltiples, reportes y tablero de indicadores.</li>
+        <li>✔ Precio: S/ 65 mensuales (S/ 45 para clientes Claro).</li>
+      </ul>
+
+      <a href="#contacto" class="btn-servicio">
+        Solicitar Información
+      </a>
+
+    </div>
+
+    <!-- ===== CARD 3 ===== -->
+    <div class="card-servicio">
+
+      <h3>Claro Cloud Empresarial</h3>
+
+      <p class="desc-servicio">
+        Solución en la nube para empresas con servicios completos
+        y soporte especializado.
+      </p>
+
+      <h4 class="subtitulo">Servicios Incluidos</h4>
+
+      <ul class="lista-servicio">
+        <li>✔ Cómputo, almacenamiento y redes</li>
+        <li>✔ Bases de datos: MySQL, PostgreSQL, MongoDB, Redis, etc.</li>
+        <li>✔ Kubernetes, seguridad y DevOps</li>
+        <li>✔ Big Data, Machine Learning y backups</li>
+        <li>✔ Monitoreo y soporte técnico 24/7</li>
+      </ul>
+
+      <a href="#contacto" class="btn-servicio">
+        Solicitar Información
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+
+ <!-- ================= CONTACTO ================= -->
+<section id="contacto" class="contacto-section">
+
+  <!-- 🔷 TÍTULO FUERA DEL BLOQUE -->
+  <div class="contacto-header">
+    <h2 class="contacto-titulo">Contáctanos</h2>
+
+    <p class="contacto-texto">
+      En Netora Management, apoyamos a tu empresa en la transformación digital.
+      Desde ciberseguridad, conectividad y productividad hasta soluciones como
+      Claro Media, Claro Cloud y Microsoft 365. Si tienes alguna duda,
+      problema técnico o quieres enviarnos tus comentarios, déjanos un mensaje
+      y te responderemos lo antes posible.
+    </p>
+  </div>
+
+  <!-- 🔴 BLOQUE METÁLICO SOLO FORM -->
+  <div class="contacto-box">
+
+    <form class="form-contacto">
+
+      <label>Tu correo</label>
+      <input type="email" placeholder="tucorreo@ejemplo.com" required>
+
+      <label>Asunto</label>
+      <input type="text" placeholder="¿En qué podemos ayudarte?" required>
+
+      <label>Mensaje</label>
+      <textarea rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+      <!-- BOTONES -->
+       <div class="botones-contacto">
+        
+        <button type="submit" class="btn-enviar">
+          Enviar mensaje
+        </button>
+          
+        <span class="separador-o">O</span>
+        
+        <a
+        href="https://api.whatsapp.com/send/?phone=%2B51997086750&text&type=phone_number&app_absent=0"
+        target="_blank"
+        class="btn-whatsapp"
+        >
+
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+        WhatsApp
+      </a>
+    </div>
+    </form>
+  </div>
+</section>
+
+
+<!-- ===== FOOTER NETORA ===== -->
+<footer class="footer-netora">
+
+  <div class="footer-top">
+
+    <!-- LOGO + TEXTO -->
+<div class="footer-logo">
+  <div class="logo-wrap">
+    <img
+      src="https://andengineer.github.io/NETORA/img/LogoNetoraOnly.png"
+      alt="Netora Logo"
+    />
+    <span class="logo-text metallic-blue">NETORA</span>
+  </div>
+</div>
+
+
+    <!-- SIGUENOS -->
+    <div class="footer-social">
+      <h3>Síguenos</h3>
+      <li><a href="https://www.linkedin.com/company/netora-management/">Linkedin</a></li>
+        <li><a href="https://www.instagram.com/accounts/login/?next=%2Fnetora_management%2F&source=omni_redirect">Instagram</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61572427350703">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/@netora.management">Tiktok</a></li>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LINEA -->
+  <div class="footer-line"></div>
+
+  <!-- PARTE INFERIOR -->
+  <div class="footer-bottom">
+
+    <div class="copyright">
+      © 2025 Netora Management™. Todos los derechos reservados.
+    </div>
+
+    <div class="social-icons black">
+
+      <a href="https://www.linkedin.com/company/netora-management/" target="_blank">
+        <i class="fab fa-linkedin"></i>
+      </a>
+
+      <a href="https://www.instagram.com/accounts/login/?next=%2Fnetora_management%2F&source=omni_redirect" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="https://www.facebook.com/profile.php?id=61572427350703" target="_blank">
+        <i class="fab fa-facebook"></i>
+      </a>
+
+      <a href="https://www.tiktok.com/@netora.management" target="_blank">
+        <i class="fab fa-tiktok"></i>
+      </a>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  </body>
+</html>

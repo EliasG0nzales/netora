@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETORA - Soluciones Tecnológicas</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#0b0b0f;
+  color:white;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;
+  width:100%;
+  top:0;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+nav h2{
+  color:#ff2b2b;
+}
+
+nav ul{
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#ff2b2b;
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;
+  background:url("https://andengineer.github.io/NETORA/img/imgclaro.jpg") center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.65);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+}
+
+.hero h1{
+  font-size:55px;
+  margin-bottom:15px;
+}
+
+.hero p{
+  font-size:20px;
+  opacity:.9;
+}
+
+/* ===== SECCIONES ===== */
+section{
+  padding:80px 8%;
+}
+
+.titulo{
+  text-align:center;
+  font-size:40px;
+  margin-bottom:50px;
+  color:#ff2b2b;
+}
+
+/* ===== NOSOTROS ===== */
+.team{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:#111;
+  padding:15px;
+  text-align:center;
+  border-radius:15px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* LED ROJO */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:15px;
+  background:linear-gradient(120deg, transparent, #ff0000, transparent);
+  animation:led 3s linear infinite;
+  z-index:0;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  background:#111;
+  border-radius:13px;
+  z-index:1;
+}
+
+.card img,
+.card h3,
+.card p{
+  position:relative;
+  z-index:2;
+}
+
+@keyframes led{
+  0%{transform:rotate(0deg);}
+  100%{transform:rotate(360deg);}
+}
+
+.card img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+.card h3{
+  color:#ff2b2b;
+  font-size:18px;
+}
+
+/* ===== SERVICIOS ===== */
+.servicios{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.servicio{
+  background:#14141a;
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  transition:.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+.servicio:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 0 25px #ff000055;
+}
+
+.servicio img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+
+/* ===== CONTACTO ===== */
+.contacto{
+  text-align:center;
+}
+
+.contacto p{
+  margin:10px 0;
+  font-size:18px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#050507;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <h2>NETORA</h2>
+  <ul>
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <h1>Soluciones Tecnológicas</h1>
+    <p>Innovación y seguridad para tu empresa</p>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <h2 class="titulo">Nuestro Equipo</h2>
+
+  <div class="team">
+
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/Julio.png"><h3>Julio Silva</h3><p>Gerente General</p></div>
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/2.png"><h3>Erick Bravo</h3><p>Gerente Comercial</p></div>
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/3.png"><h3>Bronella Silva</h3><p>Back Office</p></div>
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/4.png"><h3>Andrea Guevara</h3><p>Especialista de Marketing</p></div>
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/10.png"><h3>Evelyn Gonzales</h3><p>Supervisora de Ventas</p></div>
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/6.png"><h3>Yesica Valqui</h3><p>Ejecutiva Comercial</p></div>
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/7.png"><h3>Percy Campos</h3><p>Ejecutivo Comercial</p></div>
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/8.png"><h3>Sandra Palacios</h3><p>Ejecutiva Comercial</p></div>
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/9.png"><h3>Yubitza Cruz</h3><p>Ejecutiva Comercial</p></div>
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/12.png"><h3>Cecilia Vasquez</h3><p>Ejecutiva Comercial</p></div>
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/5.png"><h3>Romina Vasquez</h3><p>Ejecutiva Comercial</p></div>
+    <div class="card"><img src="https://andengineer.github.io/NETORA/img/13.png"><h3>Antonella Paredes</h3><p>Ejecutiva Comercial</p></div>
+
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <h2 class="titulo">Servicios</h2>
+
+  <div class="servicios">
+    <div class="servicio">
+      <img src="https://andengineer.github.io/NETORA/img/acercadeimg1.jpg">
+      <h3>Infraestructura TI</h3>
+      <p>Implementación y soporte tecnológico.</p>
+    </div>
+
+    <div class="servicio">
+      <img src="https://andengineer.github.io/NETORA/img/acercadeimg2.jpg">
+      <h3>Soluciones Cloud</h3>
+      <p>Servicios en la nube para empresas.</p>
+    </div>
+
+    <div class="servicio">
+      <img src="https://andengineer.github.io/NETORA/img/ciberseguridad.jpg">
+      <h3>Ciberseguridad</h3>
+      <p>Protección avanzada de la información.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto">
+  <h2 class="titulo">Contacto</h2>
+  <p>📧 contacto@netora.com</p>
+  <p>📱 +51 999 999 999</p>
+  <p>📍 Lima - Perú</p>
+</section>
+
+<footer>
+  © 2026 NETORA - Todos los derechos reservados
+</footer>
+
+</body>
+</html>

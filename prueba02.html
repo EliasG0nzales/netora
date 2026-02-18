@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETORA</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#ffffff;
+  color:#222;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:white;
+  border-bottom:1px solid #eee;
+  z-index:1000;
+}
+
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px;
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+  font-weight:bold;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#111;
+  position:relative;
+}
+
+/* TEXTO ROJO ANIMADO */
+.red-animated{
+  background:linear-gradient(120deg,#ff4d4d,#BD2B2B,#7a1c1c,#BD2B2B,#ff4d4d);
+  background-size:200% 200%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 3s linear infinite;
+}
+
+@keyframes shine{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+
+/* ===== HERO ===== */
+.hero{
+  padding:120px 20px 60px;
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.hero img{
+  width:100%;
+  border-radius:15px;
+}
+
+.metrics{
+  display:flex;
+  gap:40px;
+  margin:20px 0;
+}
+
+.metric h3{
+  font-size:38px;
+  font-weight:bold;
+}
+
+/* BOTON */
+.btn{
+  background:linear-gradient(135deg,#BD2B2B,#7a1c1c);
+  color:white;
+  padding:12px 28px;
+  border-radius:8px;
+  text-decoration:none;
+  display:inline-block;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.07);
+  box-shadow:0 10px 30px rgba(189,43,43,.4);
+}
+
+/* ===== NOSOTROS ===== */
+.section{
+  max-width:1200px;
+  margin:auto;
+  padding:80px 20px;
+  text-align:center;
+}
+
+.team{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+
+/* TARJETAS LED */
+.member{
+  background:white;
+  padding:15px;
+  border-radius:15px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* borde LED */
+.member::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:linear-gradient(90deg,transparent,#ff0000,transparent);
+  animation:led 2s linear infinite;
+}
+
+.member::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  background:white;
+  border-radius:13px;
+}
+
+@keyframes led{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(100%)}
+}
+
+.member img{
+  width:100%;
+  border-radius:10px;
+  position:relative;
+  z-index:2;
+}
+
+.member h4,
+.member p{
+  position:relative;
+  z-index:2;
+}
+
+/* ===== SERVICIOS ===== */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+
+.service-box{
+  padding:40px 20px;
+  border-radius:15px;
+  background:linear-gradient(135deg,#ffffff,#f3f3f3);
+  transition:.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+.service-box::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:linear-gradient(120deg,transparent,#BD2B2B,transparent);
+  animation:rotate 4s linear infinite;
+}
+
+.service-box:hover{
+  transform:translateY(-10px) scale(1.03);
+}
+
+@keyframes rotate{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+
+/* ===== CONTACTO ===== */
+.contact{
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:80px 20px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#000;
+  color:#aaa;
+  text-align:center;
+  padding:25px;
+  font-size:14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr;
+  }
+  .nav-links{
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-container">
+    <img src="https://andengineer.github.io/NETORA/img/imgclaro.jpg" height="40">
+    <div class="nav-links">
+      <a class="red-animated" href="#">Inicio</a>
+      <a class="red-animated" href="#">Nosotros</a>
+      <a class="red-animated" href="#">Servicios</a>
+      <a class="red-animated" href="#">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <img src="https://andengineer.github.io/NETORA/img/acercadeimg1.jpg">
+    <br><br>
+    <img src="https://andengineer.github.io/NETORA/img/acercadeimg2.jpg">
+  </div>
+
+  <div>
+    <h2 class="red-animated" style="font-size:40px;">
+      Conectando Negocios, Impulsando Resultados
+    </h2>
+
+    <p style="margin-top:15px;color:#666;">
+      En NETORA somos aliados estratégicos de Claro Empresas.
+    </p>
+
+    <div class="metrics">
+      <div class="metric">
+        <h3 class="red-animated">21+</h3>
+        <p>Años</p>
+      </div>
+      <div class="metric">
+        <h3 class="red-animated">12M</h3>
+        <p>Clientes</p>
+      </div>
+      <div class="metric">
+        <h3 class="red-animated">97%</h3>
+        <p>Satisfacción</p>
+      </div>
+    </div>
+
+    <a class="btn" href="#">Contáctanos</a>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="section">
+  <h2 class="red-animated">Nuestro Equipo</h2>
+
+  <div class="team">
+
+    <!-- Repite estructura -->
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/Julio.png">
+      <h4>Julio Silva</h4>
+      <p>Gerente General</p>
+    </div>
+
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/2.png">
+      <h4>Erick Bravo</h4>
+      <p>Gerente Comercial</p>
+    </div>
+
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/3.png">
+      <h4>Bronella Silva</h4>
+      <p>Back Office</p>
+    </div>
+
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/4.png">
+      <h4>Andrea Guevara</h4>
+      <p>Especialista Marketing</p>
+    </div>
+
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/10.png">
+      <h4>Evelyn Gonzales</h4>
+      <p>Supervisora Ventas</p>
+    </div>
+
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/6.png">
+      <h4>Yesica Valqui</h4>
+      <p>Ejecutiva Comercial</p>
+    </div>
+
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/7.png">
+      <h4>Percy Campos</h4>
+      <p>Ejecutivo Comercial</p>
+    </div>
+
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/8.png">
+      <h4>Sandra Palacios</h4>
+      <p>Ejecutiva Comercial</p>
+    </div>
+
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/9.png">
+      <h4>Yubitza Cruz</h4>
+      <p>Ejecutiva Comercial</p>
+    </div>
+
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/12.png">
+      <h4>Cecilia Vasquez</h4>
+      <p>Ejecutiva Comercial</p>
+    </div>
+
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/5.png">
+      <h4>Romina Vasquez</h4>
+      <p>Ejecutiva Comercial</p>
+    </div>
+
+    <div class="member">
+      <img src="https://andengineer.github.io/NETORA/img/13.png">
+      <h4>Antonella Paredes</h4>
+      <p>Ejecutiva Comercial</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section">
+  <h2 class="red-animated">Servicios</h2>
+
+  <div class="services">
+    <div class="service-box">
+      <h3>Ciberseguridad</h3>
+      <p>Protección avanzada para empresas.</p>
+    </div>
+
+    <div class="service-box">
+      <h3>Conectividad</h3>
+      <p>Internet empresarial de alta velocidad.</p>
+    </div>
+
+    <div class="service-box">
+      <h3>Soluciones Cloud</h3>
+      <p>Infraestructura moderna y segura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact">
+  <h2 class="red-animated">Contáctanos</h2>
+  <p>Escríbenos para más información.</p>
+</section>
+
+<footer>
+  © 2026 NETORA - Todos los derechos reservados
+</footer>
+
+</body>
+</html>
