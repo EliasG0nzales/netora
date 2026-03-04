@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto Netora</title>
+    <style>
+        :root {
+            --metallic-red: linear-gradient(-45deg, #800000, #ff0000, #b30000, #4d0000);
+            --metallic-green: linear-gradient(-45deg, #004d00, #00ff00, #008000, #003300);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Contenedor Principal */
+        .contact-card {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Sección Superior (Blanca) */
+        .header-section {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header-section h2 {
+            color: #d32f2f;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .header-section p {
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Sección del Formulario (Fondo Animado Metallic Red) */
+        .form-section {
+            padding: 30px;
+            background: var(--metallic-red);
+            background-size: 400% 400%;
+            animation: metallicMovement 10s ease infinite;
+            color: white;
+        }
+
+        @keyframes metallicMovement {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        /* Botones con Animación */
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            background-size: 200% auto;
+            transition: 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-send {
+            background-image: var(--metallic-red);
+            animation: metallicMovement 3s linear infinite;
+        }
+
+        .btn-whatsapp {
+            background-image: var(--metallic-green);
+            animation: metallicMovement 3s linear infinite;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Media Query para Móvil (cuando se minimiza) */
+        @media (max-width: 480px) {
+            body {
+                padding: 0;
+            }
+            .contact-card {
+                border-radius: 0;
+                height: 100vh;
+            }
+            .header-section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contact-card">
+    <div class="header-section">
+        <h2>Contáctanos</h2>
+        <p>En Netora Management, apoyamos a tu empresa en la transformación digital. Desde ciberseguridad hasta soluciones Cloud. Déjanos un mensaje.</p>
+    </div>
+
+    <div class="form-section">
+        <form>
+            <div class="form-group">
+                <label>Tu correo</label>
+                <input type="email" placeholder="tucorreo@ejemplo.com">
+            </div>
+            <div class="form-group">
+                <label>Asunto</label>
+                <input type="text" placeholder="¿En qué podemos ayudarte?">
+            </div>
+            <div class="form-group">
+                <label>Mensaje</label>
+                <textarea rows="4" placeholder="Escribe tu mensaje aquí..."></textarea>
+            </div>
+
+            <button type="button" class="btn btn-send">Enviar mensaje</button>
+            
+            <p style="text-align: center; margin: 15px 0;">O</p>
+
+            <button type="button" class="btn btn-whatsapp">
+                Contactar por WhatsApp
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
